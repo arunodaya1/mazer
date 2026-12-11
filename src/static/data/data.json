@@ -8,5 +8,19 @@
     "followers": 18300,
     "following": 512,
     "savedPosts": 87
-  }
+  },
+  "profileVisits": [
+    { "month": "Jan", "visits": 120 },
+    { "month": "Feb", "visits": 180 },
+    { "month": "Mar", "visits": 150 },
+    { "month": "Apr", "visits": 220 },
+    { "month": "May", "visits": 260 },
+    { "month": "Jun", "visits": 210 },
+    { "month": "Jul", "visits": 300 },
+    { "month": "Aug", "visits": 280 },
+    { "month": "Sep", "visits": 240 },
+    { "month": "Oct", "visits": 320 },
+    { "month": "Nov", "visits": 350 },
+    { "month": "Dec", "visits": 400 }
+  ]
 }
