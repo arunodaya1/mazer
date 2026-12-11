@@ -1,0 +1,94 @@
+/* =========================================
+   Custom theme (overrides Mazer's default blue)
+   ========================================= */
+:root {
+  --brand: #6d28d9;          /* main purple */
+  --brand-dark: #5b21b6;     /* darker purple (hover) */
+  --brand-soft: rgba(109, 40, 217, 0.12);
+
+  /* Tell Bootstrap to use our color as "primary" */
+  --bs-primary: #6d28d9;
+  --bs-primary-rgb: 109, 40, 217;
+  --bs-link-color: #6d28d9;
+  --bs-link-hover-color: #5b21b6;
+}
+
+/* Buttons */
+.btn-primary {
+  background-color: var(--brand);
+  border-color: var(--brand);
+}
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: var(--brand-dark);
+  border-color: var(--brand-dark);
+}
+
+/* Badges and text */
+.bg-primary { background-color: var(--brand) !important; }
+.text-primary { color: var(--brand) !important; }
+
+/* Inputs: purple glow when clicked */
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 0.2rem var(--brand-soft);
+}
+
+/* Cards: small purple line on top */
+.card {
+  border-top: 3px solid var(--brand) !important;
+}
+
+/* Table rows: soft purple when hovering */
+.table-hover tbody tr:hover > * {
+  background-color: var(--brand-soft);
+}
+
+/* Links inside page content (not the sidebar) */
+#main a:not(.btn) {
+  color: var(--brand);
+}
+
+/* =========================================
+   Sidebar
+   ========================================= */
+.sidebar-wrapper .menu .sidebar-item.active > .sidebar-link {
+  background-color: var(--brand) !important;
+}
+.sidebar-wrapper .menu .sidebar-link:hover {
+  color: var(--brand);
+}
+.sidebar-wrapper .menu .submenu .submenu-item.active > a {
+  color: var(--brand) !important;
+}
+
+/* Brand name "AruDash" */
+.sidebar-wrapper .logo a.brand-text {
+  color: #8b5cf6 !important;
+  font-size: 1.6rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+/* Dark-mode switch and checkboxes */
+.form-check-input:checked {
+  background-color: var(--brand) !important;
+  border-color: var(--brand) !important;
+}
+
+/* =========================================
+   Dark mode (Mazer's dark theme has stronger rules)
+   ========================================= */
+html[data-bs-theme="dark"] {
+  --bs-primary: #8b5cf6;
+  --bs-primary-rgb: 139, 92, 246;
+  --bs-link-color: #a78bfa;
+  --bs-link-hover-color: #c4b5fd;
+}
+html[data-bs-theme="dark"] .card {
+  border-top-color: #8b5cf6 !important;
+}
+html[data-bs-theme="dark"] #main a:not(.btn) {
+  color: #a78bfa;
+}

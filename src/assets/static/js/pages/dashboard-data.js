@@ -44,7 +44,7 @@ function renderVisitsChart(visits) {
     chart: { type: 'bar', height: 300, toolbar: { show: false } },
     series: [{ name: 'Visits', data: visits.map((v) => v.visits) }],
     xaxis: { categories: visits.map((v) => v.month) },
-    colors: ['#435ebe'],
+    colors: ['#8b5cf6'],
     dataLabels: { enabled: false },
     plotOptions: { bar: { borderRadius: 4 } },
   });
