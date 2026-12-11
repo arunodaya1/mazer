@@ -1,0 +1,58 @@
+{% set filename = 'users.html' %}
+{% extends 'src/layouts/master.html' %}
+{% block content %}
+<div class="page-heading">
+    <div class="page-title">
+        <div class="row">
+            <div class="col-12 col-md-6 order-md-1 order-last">
+                <h3>Users</h3>
+                <p class="text-subtitle text-muted">User list loaded live from an API endpoint.</p>
+            </div>
+        </div>
+    </div>
+
+    <section class="section">
+        <div class="card">
+            <div class="card-header d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+                <h4 class="card-title mb-0">
+                    All Users <span class="badge bg-primary ms-2" id="user-count">0</span>
+                </h4>
+                <input type="search" id="user-search" class="form-control w-auto" placeholder="Search name, email, city...">
+            </div>
+
+            <div class="card-body">
+                <!-- Loading spinner -->
+                <div id="users-loading" class="text-center py-5">
+                    <div class="spinner-border text-primary" role="status"></div>
+                    <p class="mt-2 text-muted">Loading users...</p>
+                </div>
+
+                <!-- Error message -->
+                <div id="users-error" class="alert alert-danger d-none">
+                    Could not load users. Please check your internet connection and try again.
+                </div>
+
+                <!-- Table -->
+                <div class="table-responsive d-none" id="users-table-wrap">
+                    <table class="table table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th role="button" id="sort-name">Name ↕</th>
+                                <th>Email</th>
+                                <th>City</th>
+                                <th>Company</th>
+                                <th>Website</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-tbody"></tbody>
+                    </table>
+                    <p id="users-empty" class="text-center text-muted py-4 d-none">No users match your search.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}
+{% block js %}
+<script src="assets/static/js/pages/users.js"></script>
+{% endblock %}

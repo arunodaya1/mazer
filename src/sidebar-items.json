@@ -9,82 +9,33 @@
     "icon": "grid-fill"
   },
   {
+    "name": "Users",
+    "url": "users.html",
+    "icon": "people-fill"
+  },
+  {
     "name": "Components",
     "key": "component",
     "icon": "stack",
     "submenu": [
-      {
-        "name": "Accordion",
-        "url": "component-accordion.html"
-      },
-      {
-        "name": "Alert",
-        "url": "component-alert.html"
-      },
-      {
-        "name": "Badge",
-        "url": "component-badge.html"
-      },
-      {
-        "name": "Breadcrumb",
-        "url": "component-breadcrumb.html"
-      },
-      {
-        "name": "Button",
-        "url": "component-button.html"
-      },
-      {
-        "name": "Card",
-        "url": "component-card.html"
-      },
-      {
-        "name": "Carousel",
-        "url": "component-carousel.html"
-      },
-      {
-        "name": "Collapse",
-        "url": "component-collapse.html"
-      },
-      {
-        "name": "Dropdown",
-        "url": "component-dropdown.html"
-      },
-      {
-        "name": "List Group",
-        "url": "component-list-group.html"
-      },
-      {
-        "name": "Modal",
-        "url": "component-modal.html"
-      },
-      {
-        "name": "Navs",
-        "url": "component-navs.html"
-      },
-      {
-        "name": "Pagination",
-        "url": "component-pagination.html"
-      },
-      {
-        "name": "Placeholder",
-        "url": "component-placeholder.html"
-      },
-      {
-        "name": "Progress",
-        "url": "component-progress.html"
-      },
-      {
-        "name": "Spinner",
-        "url": "component-spinner.html"
-      },
-      {
-        "name": "Toasts",
-        "url": "component-toasts.html"
-      },
-      {
-        "name": "Tooltip",
-        "url": "component-tooltip.html"
-      }
+      { "name": "Accordion", "url": "component-accordion.html" },
+      { "name": "Alert", "url": "component-alert.html" },
+      { "name": "Badge", "url": "component-badge.html" },
+      { "name": "Breadcrumb", "url": "component-breadcrumb.html" },
+      { "name": "Button", "url": "component-button.html" },
+      { "name": "Card", "url": "component-card.html" },
+      { "name": "Carousel", "url": "component-carousel.html" },
+      { "name": "Collapse", "url": "component-collapse.html" },
+      { "name": "Dropdown", "url": "component-dropdown.html" },
+      { "name": "List Group", "url": "component-list-group.html" },
+      { "name": "Modal", "url": "component-modal.html" },
+      { "name": "Navs", "url": "component-navs.html" },
+      { "name": "Pagination", "url": "component-pagination.html" },
+      { "name": "Placeholder", "url": "component-placeholder.html" },
+      { "name": "Progress", "url": "component-progress.html" },
+      { "name": "Spinner", "url": "component-spinner.html" },
+      { "name": "Toasts", "url": "component-toasts.html" },
+      { "name": "Tooltip", "url": "component-tooltip.html" }
     ]
   },
   {
@@ -92,42 +43,15 @@
     "key": "extra-component",
     "icon": "collection-fill",
     "submenu": [
-      {
-        "name": "Avatar",
-        "url": "extra-component-avatar.html"
-      },
-      {
-        "name": "Comment",
-        "url": "extra-component-comment.html"
-      },
-      {
-        "name": "Divider",
-        "url": "extra-component-divider.html"
-      },
-      {
-        "name": "Date Picker",
-        "url": "extra-component-date-picker.html"
-      },
-      {
-        "name": "Flag",
-        "url": "extra-component-flag.html"
-      },
-      {
-        "name": "Sweet Alert",
-        "url": "extra-component-sweetalert.html"
-      },
-      {
-        "name": "Toastify",
-        "url": "extra-component-toastify.html"
-      },
-      {
-        "name": "Rating",
-        "url": "extra-component-rating.html"
-      },
-      {
-        "name": "GLightbox",
-        "url": "extra-component-glightbox.html"
-      }
+      { "name": "Avatar", "url": "extra-component-avatar.html" },
+      { "name": "Comment", "url": "extra-component-comment.html" },
+      { "name": "Divider", "url": "extra-component-divider.html" },
+      { "name": "Date Picker", "url": "extra-component-date-picker.html" },
+      { "name": "Flag", "url": "extra-component-flag.html" },
+      { "name": "Sweet Alert", "url": "extra-component-sweetalert.html" },
+      { "name": "Toastify", "url": "extra-component-toastify.html" },
+      { "name": "Rating", "url": "extra-component-rating.html" },
+      { "name": "GLightbox", "url": "extra-component-glightbox.html" }
     ]
   },
   {
@@ -135,26 +59,11 @@
     "key": "layout",
     "icon": "grid-1x2-fill",
     "submenu": [
-      {
-        "name": "Default Layout",
-        "url": "layout-default.html"
-      },
-      {
-        "name": "1 Column",
-        "url": "layout-vertical-1-column.html"
-      },
-      {
-        "name": "Vertical Navbar",
-        "url": "layout-vertical-navbar.html"
-      },
-      {
-        "name": "RTL Layout",
-        "url": "layout-rtl.html"
-      },
-      {
-        "name": "Horizontal Menu",
-        "url": "layout-horizontal.html"
-      }
+      { "name": "Default Layout", "url": "layout-default.html" },
+      { "name": "1 Column", "url": "layout-vertical-1-column.html" },
+      { "name": "Vertical Navbar", "url": "layout-vertical-navbar.html" },
+      { "name": "RTL Layout", "url": "layout-rtl.html" },
+      { "name": "Horizontal Menu", "url": "layout-horizontal.html" }
     ]
   },
   {
@@ -166,30 +75,12 @@
     "key": "form-element",
     "icon": "hexagon-fill",
     "submenu": [
-      {
-        "name": "Input",
-        "url": "form-element-input.html"
-      },
-      {
-        "name": "Input Group",
-        "url": "form-element-input-group.html"
-      },
-      {
-        "name": "Select",
-        "url": "form-element-select.html"
-      },
-      {
-        "name": "Radio",
-        "url": "form-element-radio.html"
-      },
-      {
-        "name": "Checkbox",
-        "url": "form-element-checkbox.html"
-      },
-      {
-        "name": "Textarea",
-        "url": "form-element-textarea.html"
-      }
+      { "name": "Input", "url": "form-element-input.html" },
+      { "name": "Input Group", "url": "form-element-input-group.html" },
+      { "name": "Select", "url": "form-element-select.html" },
+      { "name": "Radio", "url": "form-element-radio.html" },
+      { "name": "Checkbox", "url": "form-element-checkbox.html" },
+      { "name": "Textarea", "url": "form-element-textarea.html" }
     ]
   },
   {
@@ -202,10 +93,7 @@
     "icon": "journal-check",
     "key": "form-validation",
     "submenu": [
-      {
-        "name": "Parsley",
-        "url": "form-validation-parsley.html"
-      }
+      { "name": "Parsley", "url": "form-validation-parsley.html" }
     ]
   },
   {
@@ -213,22 +101,10 @@
     "icon": "pen-fill",
     "key": "form-editor",
     "submenu": [
-      {
-        "name": "Quill",
-        "url": "form-editor-quill.html"
-      },
-      {
-        "name": "CKEditor",
-        "url": "form-editor-ckeditor.html"
-      },
-      {
-        "name": "Summernote",
-        "url": "form-editor-summernote.html"
-      },
-      {
-        "name": "TinyMCE",
-        "url": "form-editor-tinymce.html"
-      }
+      { "name": "Quill", "url": "form-editor-quill.html" },
+      { "name": "CKEditor", "url": "form-editor-ckeditor.html" },
+      { "name": "Summernote", "url": "form-editor-summernote.html" },
+      { "name": "TinyMCE", "url": "form-editor-tinymce.html" }
     ]
   },
   {
@@ -241,14 +117,8 @@
     "key": "table-datatable",
     "icon": "file-earmark-spreadsheet-fill",
     "submenu": [
-      {
-        "name": "Datatable",
-        "url": "table-datatable.html"
-      },
-      {
-        "name": "Datatable (jQuery)",
-        "url": "table-datatable-jquery.html"
-      }
+      { "name": "Datatable", "url": "table-datatable.html" },
+      { "name": "Datatable (jQuery)", "url": "table-datatable-jquery.html" }
     ]
   },
   {
@@ -260,18 +130,9 @@
     "key": "ui-widgets",
     "icon": "pentagon-fill",
     "submenu": [
-      {
-        "name": "Chatbox",
-        "url": "ui-widgets-chatbox.html"
-      },
-      {
-        "name": "Pricing",
-        "url": "ui-widgets-pricing.html"
-      },
-      {
-        "name": "To-do List",
-        "url": "ui-widgets-todolist.html"
-      }
+      { "name": "Chatbox", "url": "ui-widgets-chatbox.html" },
+      { "name": "Pricing", "url": "ui-widgets-pricing.html" },
+      { "name": "To-do List", "url": "ui-widgets-todolist.html" }
     ]
   },
   {
@@ -279,18 +140,9 @@
     "key": "ui-icons",
     "icon": "egg-fill",
     "submenu": [
-      {
-        "name": "Bootstrap Icons ",
-        "url": "ui-icons-bootstrap-icons.html"
-      },
-      {
-        "name": "Fontawesome",
-        "url": "ui-icons-fontawesome.html"
-      },
-      {
-        "name": "Dripicons",
-        "url": "ui-icons-dripicons.html"
-      }
+      { "name": "Bootstrap Icons ", "url": "ui-icons-bootstrap-icons.html" },
+      { "name": "Fontawesome", "url": "ui-icons-fontawesome.html" },
+      { "name": "Dripicons", "url": "ui-icons-dripicons.html" }
     ]
   },
   {
@@ -298,14 +150,8 @@
     "key": "ui-chart",
     "icon": "bar-chart-fill",
     "submenu": [
-      {
-        "name": "ChartJS",
-        "url": "ui-chart-chartjs.html"
-      },
-      {
-        "name": "Apexcharts",
-        "url": "ui-chart-apexcharts.html"
-      }
+      { "name": "ChartJS", "url": "ui-chart-chartjs.html" },
+      { "name": "Apexcharts", "url": "ui-chart-apexcharts.html" }
     ]
   },
   {
@@ -319,22 +165,10 @@
     "key": "ui-map",
     "icon": "map-fill",
     "submenu": [
-      {
-        "name": "Google Map",
-        "url": "ui-map-google-map.html"
-      },
-      {
-        "name": "JS Vector Map",
-        "url": "ui-map-jsvectormap.html"
-      },
-			{
-				"name": "Leaflet Map",
-				"url": "ui-map-leaflet.html"
-			},
-			{
-				"name": "OpenLayers Map",
-				"url": "ui-map-openlayers.html"
-			}
+      { "name": "Google Map", "url": "ui-map-google-map.html" },
+      { "name": "JS Vector Map", "url": "ui-map-jsvectormap.html" },
+      { "name": "Leaflet Map", "url": "ui-map-leaflet.html" },
+      { "name": "OpenLayers Map", "url": "ui-map-openlayers.html" }
     ]
   },
   {
@@ -347,24 +181,15 @@
         "key": "ui-multi-level-menu",
         "url": "#",
         "submenu": [
-          {
-            "name": "Second Level",
-            "url": "ui-multi-level-menu.html"
-          },
-          {
-            "name": "Second Level Menu",
-            "url": "#"
-          }
+          { "name": "Second Level", "url": "ui-multi-level-menu.html" },
+          { "name": "Second Level Menu", "url": "#" }
         ]
       },
       {
         "name": "Another Menu",
         "url": "#",
         "submenu": [
-          {
-            "name": "Second Level Menu",
-            "url": "#"
-          }
+          { "name": "Second Level Menu", "url": "#" }
         ]
       }
     ]
@@ -402,14 +227,8 @@
     "key": "account",
     "icon": "person-circle",
     "submenu": [
-      {
-        "name": "Profile",
-        "url": "account-profile.html"
-      },
-      {
-        "name": "Security",
-        "url": "account-security.html"
-      }
+      { "name": "Profile", "url": "account-profile.html" },
+      { "name": "Security", "url": "account-security.html" }
     ]
   },
   {
@@ -417,18 +236,9 @@
     "key": "auth",
     "icon": "person-badge-fill",
     "submenu": [
-      {
-        "name": "Login",
-        "url": "auth-login.html"
-      },
-      {
-        "name": "Register",
-        "url": "auth-register.html"
-      },
-      {
-        "name": "Forgot Password",
-        "url": "auth-forgot-password.html"
-      }
+      { "name": "Login", "url": "auth-login.html" },
+      { "name": "Register", "url": "auth-register.html" },
+      { "name": "Forgot Password", "url": "auth-forgot-password.html" }
     ]
   },
   {
@@ -436,18 +246,9 @@
     "key": "error",
     "icon": "x-octagon-fill",
     "submenu": [
-      {
-        "name": "403",
-        "url": "error-403.html"
-      },
-      {
-        "name": "404",
-        "url": "error-404.html"
-      },
-      {
-        "name": "500",
-        "url": "error-500.html"
-      }
+      { "name": "403", "url": "error-403.html" },
+      { "name": "404", "url": "error-404.html" },
+      { "name": "500", "url": "error-500.html" }
     ]
   },
   {
