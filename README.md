@@ -1,136 +1,101 @@
-<h1 align="center">Mazer Dashboard</h1>
+# AruDash – Customized Mazer Admin Dashboard
 
-![Mazer Screenshot](https://user-images.githubusercontent.com/45036724/167523601-9d20fb17-1989-488f-b619-cb53c0db8898.png)
+A front-end skill assessment built on top of [Mazer](https://github.com/zuramai/mazer), an open-source Bootstrap 5 admin template (MIT license).
 
-<p align="center">Mazer is an Admin Dashboard Template that can help you develop faster. Made with Bootstrap 5. No jQuery dependency.</p>
-<div align="center">
+The goal was to adapt an existing codebase: customize the UI/theme, add new components, and bind them to external data (a local `data.json` file and a live API endpoint).
 
-[![All Contributors](https://img.shields.io/github/contributors/zuramai/mazer)](https://github.com/zuramai/mazer/graphs/contributors)
-![GitHub last commit](https://img.shields.io/github/last-commit/zuramai/mazer.svg)
-![GitHub code size in bytes](https://img.shields.io/github/languages/code-size/zuramai/mazer)
-[![License](https://img.shields.io/github/license/zuramai/mazer.svg)](LICENSE)
+---
 
-</div>
+## ✨ What I changed
 
-<p align="center">
-	<a href="http://zuramai.github.io/mazer/demo">Demo Page</a>&nbsp;&nbsp;&nbsp;
-	<a href="http://zuramai.github.io/mazer/docs">Documentation Page</a>&nbsp;&nbsp;&nbsp;
-	<a href="https://github.com/zuramai/mazer/blob/main/README_INDONESIAN.md">Indonesian README</a>&nbsp;&nbsp;&nbsp;
-</p>
+### 1. Dashboard bound to `data.json`
+- The 4 stat cards (Profile Views, Followers, Following, Saved Posts), the profile card, and the **Profile Visit** bar chart now read their values from `src/static/data/data.json` instead of hard-coded HTML.
+- Numbers are formatted with `toLocaleString('en-IN')` (e.g. 2,45,000).
 
+### 2. New **Users** page bound to an API endpoint
+- New page: `src/users.html`, added to the sidebar menu.
+- Loads users live from `https://jsonplaceholder.typicode.com/users` using `fetch` + `async/await`.
+- Features:
+  - 🔍 **Live search** (name, email, city, company)
+  - 🔃 **Sort by name** (click the "Name" header)
+  - 🔢 User count badge that updates with the search
+  - ⏳ Loading spinner while fetching
+  - ⚠️ Error message if the API fails
+  - 📱 Responsive table (`.table-responsive`)
 
-## Installation
+### 3. Custom theme & branding
+- Replaced Mazer's default blue with a **purple theme** via `src/assets/static/css/custom.css` (loaded after Mazer's styles so it overrides them).
+- Uses CSS variables (`--brand`, `--bs-primary`, …) and works in both **light and dark mode**.
+- Replaced the Mazer logo with the **AruDash** brand name.
+- Purple accent line on cards, purple chart, purple active menu item, buttons, badges, links and switches.
 
-### Using a ready-made built (recommended)
+---
 
-Download the latest release from the [releases page](https://github.com/zuramai/mazer/releases "releases page").
-Open the index HTML file and explore the source code.
+## 🚀 Setup
 
-### Building yourself
+**Requirements:** Node.js (LTS) and Git.
 
-1. Clone the repository 
-```sh
-git clone https://github.com/zuramai/mazer
-```
-
-2. Install dependencies
-```sh
-yarn install
-# OR
-npm install
-```
-
-3. Run it locally
-```sh
+```bash
+git clone https://github.com/arunodaya1/mazer.git
+cd mazer
+npm install --legacy-peer-deps --ignore-scripts
 npm run dev
 ```
 
-4. Open `http://localhost:5173` in your browser
+Open **http://localhost:5173** in your browser.
 
-### Building with Docker
+> **Why the extra flags?** Mazer's dependencies have a peer-version conflict (`vite-plugin-static-copy` vs `vite@5`), and one package runs a `husky` install script that isn't needed here. `--legacy-peer-deps --ignore-scripts` installs everything cleanly.
 
-- Clone the repository `git clone https://github.com/zuramai/mazer`
-- Make sure you have Docker installed and run:
-    - `docker build -t mazer-frontend .`
-    - `docker run -it -d -p 5173:80 --name mazer mazer-frontend`
-    - Open `http://localhost:5173`
-### Using CDN 
-Simple example using CDN from [jsdelivr.net](https://www.jsdelivr.com/).
+---
 
-```html
-<!DOCTYPE html>
-<html lang="en">
+## 🧠 How the logic works
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard - Mazer Admin Dashboard</title>
-
-    <link rel="shortcut icon" href="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/svg/favicon.svg" type="image/x-icon">
-
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/css/app.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/css/app-dark.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/css/iconly.css">
-</head>
-
-<body>
-    <script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/static/js/initTheme.js"></script>
-    <!-- Start content here -->
-
-    <!-- End content -->
-    <script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/static/js/components/dark.js"></script>
-    <script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/extensions/perfect-scrollbar/perfect-scrollbar.min.js"></script>
-
-    <script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/js/app.js"></script>
-
-    <!-- Need: Apexcharts -->
-    <script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/extensions/apexcharts/apexcharts.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/static/js/pages/dashboard.js"></script>
-</body>
-
-</html>
+### Data flow (Dashboard)
 ```
-
-#### CDN Prefix
-
-You can use the url with a prefix like this:
+data.json  ──fetch──▶  dashboard-data.js  ──▶  elements with id="stat-*", "profile-*", "#chart-profile-visit"
 ```
-https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo
+1. `loadData()` fetches `./data/data.json` (served from `src/static`, which is Vite's `publicDir` in Mazer's config).
+2. `renderStats()` and `renderProfile()` find elements by `id` and set their text.
+3. `renderVisitsChart()` clears Mazer's demo chart and draws a new ApexCharts bar chart from `profileVisits`.
+4. Errors are caught and logged, so the page still loads if the data file is missing.
+
+### Data flow (Users page)
 ```
-
-A simple example:
+JSONPlaceholder API  ──fetch──▶  users.js  ──▶  table rows (renderTable)
+                                     ▲
+                     search input / sort click
 ```
-https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/css/app.css
-```
+- All users are kept in memory (`allUsers`); search and sort re-render the table from that array without calling the API again.
 
-## Community Mazer-based open sources
+### How Mazer pages work (what I learned)
+- Pages in `src/` are **Nunjucks templates** that extend `src/layouts/master.html`.
+- Each page sets `{% set filename = '...' %}` and `{% set title = '...' %}`; the sidebar uses `filename` to highlight the active menu item.
+- Sidebar menu items come from `src/sidebar-items.json`.
+- Page scripts live in `src/assets/static/js/pages/` and are added inside `{% block js %}`.
 
-- [CodeIgniter 4](https://github.com/irsyadulibad/mazer-codeigniter) by [@irsyadulibad](https://github.com/irsyadulibad)
-- [Laravel Mazer Starter](https://github.com/billalxcode/laravel-mazer-starter) by [@billalxcode](https://github.com/billalxcode)
-- [Nuxt](https://github.com/fzn0x/mazer-nuxt) by [@fzn0x](https://github.com/fzn0x)
-- [React JS Component Library](https://github.com/fachryansyah/react-mazer-ui) by [@fachryansyah](https://github.com/fachryansyah/)
-- [Adonisjs 5](https://github.com/afman42/mazer-adonisjs) by [@afman42](https://github.com/afman42/)
-- [Django](https://github.com/bimbims125/mazer-django) by [@bimbims125](https://github.com/bimbims125/)
-- [Flask](https://github.com/antheiz/mazer-flask) by [@antheiz](https://github.com/antheiz/)
-- [Symfony 6.3 (Mazer 2.1.0)](https://github.com/TheoD02/mazer-symfony-6.3/tree/mazer-2.1.0) by [@theod02](ttps://github.com/TheoD02)
-- [Spring-Thymeleaf](https://github.com/deyhay-enterprise/spring-project-mazer-template) by [@hi-rullah](https://github.com/hi-rullah)
-- [Ruby on Rails](https://github.com/noesya/mazer-rails) by [@noesya](https://github.com/noesya)
-- [Yii2](https://github.com/anovsiradj/yii2-theme-mazer) by [@anovsiradj](https://github.com/anovsiradj)
-- [Next JS](https://github.com/dipras/next-mazer) by [@dipras](https://github.com/dipras)
-- Did you make in another framework or tools? Open up Pull Requests and put yours here! 😃
+---
 
-## Contributing
+## 📁 Files added / changed
 
-Please follow [Contributing Guide](./CONTRIBUTING.md) before contributing.
+| File | Change |
+|---|---|
+| `src/static/data/data.json` | **New** – dashboard data (stats, profile, monthly visits) |
+| `src/assets/static/js/pages/dashboard-data.js` | **New** – fetches JSON and renders stats, profile and chart |
+| `src/users.html` | **New** – Users page |
+| `src/assets/static/js/pages/users.js` | **New** – API fetch, search, sort, loading and error states |
+| `src/assets/static/css/custom.css` | **New** – purple theme (light + dark) |
+| `src/index.html` | Added `id`s to stat/profile elements, linked `dashboard-data.js` |
+| `src/layouts/master.html` | Linked `custom.css` |
+| `src/layouts/sidebar.html` | Replaced logo with AruDash brand text |
+| `src/sidebar-items.json` | Added **Users** menu item |
 
-## License
+---
 
-Mazer is under [MIT License](./LICENSE).
+## 🛠️ Tech used
+Bootstrap 5 · JavaScript
+ (ES6+: `async/await`, arrow functions, template literals, array methods) · ApexCharts · Vite · Nunjucks
 
-## Author
+---
 
-Mazer is created by <a href="https://saugi.me">Saugi</a>.
-
-## Sponsors
-
-![zuramai's sponsors](https://raw.githubusercontent.com/zuramai/static/main/sponsors.svg)
+## 🙏 Credits
+Based on [Mazer](https://github.com/zuramai/mazer) by Saugi (MIT License).
